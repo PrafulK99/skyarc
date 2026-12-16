@@ -3,6 +3,21 @@
 Hand-over notes between work sessions. Newest first. Each entry: date, work
 package, what changed, what is verified, what is left.
 
+## 2026-12-16 · First CI run on GitHub
+
+First push to `main` (`ae24f1b`), repository still private:
+
+- CI: `Checks (windows-latest)`, `Checks (ubuntu-latest)` and
+  `Dependencies (cargo-deny)` passed.
+- Security: `Secret scan (gitleaks)` passed. All three CodeQL jobs failed in
+  the analyse step with "Resource not accessible by integration" (reading
+  the workflow run): the job lacked `actions: read`, which private
+  repositories need.
+- Fix on branch `fix/codeql-actions-read`: add `actions: read` to the CodeQL
+  job. Not yet verified on GitHub. While the repository is private, the
+  upload may still fail if code scanning is not available on the plan;
+  making the repository public removes that limit.
+
 ## 2026-12-16 · Phase 0 · P0.6 ADRs and threat model
 
 Branch: `chore/p0-foundation` (uncommitted).
