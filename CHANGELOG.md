@@ -24,3 +24,7 @@ pre-release).
   Actions, Cargo and npm.
 - Architecture decision records 0001–0005 (proposed) and a threat-model
   outline.
+- P0.8 engine-latency spike (`spikes/engine-latency/`): a Notepad-only MCP
+  server and timing harness. Claude Code passes gate G0 (model turn 2.3 s
+  median, 3.4 s p90); results in `docs/spikes/engine-latency.md`. Antigravity
+  not yet measured.
