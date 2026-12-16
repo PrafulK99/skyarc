@@ -3,6 +3,76 @@
 Hand-over notes between work sessions. Newest first. Each entry: date, work
 package, what changed, what is verified, what is left.
 
+## 2026-12-16 · Phase 0 · P0.8 engine-latency spike
+
+Branch: `spike/p0.8-engine-latency` (uncommitted).
+
+Result: **Claude Code passes G0.** Over 9 runs on 3 Notepad tasks, a model
+turn took 2.3 s at the median and 3.4 s at p90 (max 5.9 s); start-up took
+3–6 s; all 9 runs left the correct text. Plan usage was about $0.02–0.05 per
+task at API prices. Full results and findings are in
+`docs/spikes/engine-latency.md`.
+
+- `spikes/engine-latency/` contains the throwaway spike:
+  - an MCP server with `screenshot`, `click`, `type_text` and `press_key`;
+  - a Windows worker (PowerShell plus C# via `Add-Type`: window capture,
+    `SendInput` tagged like the product's, UI Automation);
+  - a timing harness that clears the spike tab before each run and checks
+    Notepad's text afterwards;
+  - a fake engine and a fake desktop;
+  - a README covering the safety limits and how to run it.
+- `pnpm-workspace.yaml` now includes `spikes/*`, so `just ci` type-checks and
+  tests the spike. `.gitignore` excludes `spikes/*/results/`, because the
+  engine streams there contain screenshots.
+
+No new dependencies. The MCP server is hand-written JSON-RPC over stdio, and
+the spike reuses the agent's TypeScript and `@types/node` versions.
+`pnpm-lock.yaml` gains only the workspace entry.
+
+Deliberate exception to hard rule 4: the spike's desktop actions do not pass
+through `crates/gate`. The spike is throwaway and the product never reuses
+it. It has its own narrower limits: one tab only, tab names hidden, a deny
+list for named click targets, and an allowlist for keys.
+
+Found and fixed while running it:
+
+- **Garbled typing.** Windows 11 Notepad garbled a burst of injected Unicode
+  characters ("Hello ccccccccccc"). The worker now types one character at a
+  time.
+- **Tab names exposed.** Notepad restored the maintainer's earlier tabs, and
+  the one trial screenshot sent to Claude showed their file names, though no
+  contents. Screenshots and clicks now start at the menu bar, and actions are
+  refused unless the active tab is the spike file.
+- **Menus seen as a second window.** Notepad's menus are separate pop-up
+  windows, which the worker took for a second Notepad and refused. It now
+  counts only the main window.
+- **Paste was clickable.** UI Automation's lookup by point returned only the
+  pop-up's container, so "Paste" in the Edit menu was not recognised. During
+  testing, one click on Paste was allowed and put the clipboard into the
+  spike tab. It stayed local: the tab was cleared without being read, and no
+  screenshot followed. The worker now searches inside pop-ups and refuses
+  named targets: Paste, Open, Save, Copilot and others.
+- **Unverified outcomes.** The harness counted runs as OK without checking
+  them. It now reads Notepad's text through UI Automation, and it saves its
+  statistics after every run.
+
+Verified: 23 spike tests pass, including the Windows worker's read-only probe.
+Each fix was checked directly on the real Notepad: typing and read-back, menu
+screenshots, Paste refused, Select all allowed.
+
+Not done:
+
+- Antigravity: only the desktop app (2.1.4) is installed, without the `agy`
+  CLI. Its flags and MCP registration are unchecked, and the harness refuses
+  it without `--allow-unverified`.
+- The deny list covers names seen in this Notepad version. Copilot and
+  Settings were not exercised.
+- Small sample: one machine, the default model (`claude-sonnet-5-5`), 9 runs.
+
+Done when (build plan): `docs/spikes/engine-latency.md` shows seconds per
+step and plan usage per task for both engines. Claude is done; Antigravity
+is waiting on the CLI.
+
 ## 2026-12-16 · First CI run on GitHub
 
 First push to `main` (`ae24f1b`), repository still private:

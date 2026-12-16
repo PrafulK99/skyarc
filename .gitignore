@@ -26,3 +26,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# P0.8 spike run output: contains screenshots of the Notepad window.
+/spikes/*/results/
