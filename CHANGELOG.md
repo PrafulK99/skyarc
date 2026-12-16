@@ -7,6 +7,11 @@ pre-release).
 
 ## [Unreleased]
 
+### Fixed
+
+- CodeQL jobs failed at the analyse step on a private repository: they now
+  have `actions: read` permission.
+
 ### Added
 
 - Project foundation: licence, policy and community files, contributor
