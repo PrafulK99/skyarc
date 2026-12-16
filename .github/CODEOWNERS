@@ -1,0 +1,7 @@
+# Default owner for everything in the repository.
+* @PrafulK99
+
+# Safety-critical code: changes need the owner's review.
+/crates/gate/ @PrafulK99
+/crates/core/ @PrafulK99
+/.github/ @PrafulK99

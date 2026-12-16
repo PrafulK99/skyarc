@@ -1,0 +1,28 @@
+# Rust
+/target/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Claude Code: personal settings stay local; .claude/settings.json is shared.
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local recordings, logs and audit databases: may contain screen content.
+*.log
+*.sqlite
+*.sqlite3
+/recordings/
+
+# Secrets
+.env
+.env.*
+!.env.example

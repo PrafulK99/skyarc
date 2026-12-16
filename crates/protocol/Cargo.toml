@@ -1,0 +1,12 @@
+[package]
+name = "skyarc-protocol"
+description = "Messages and shared types between the Skyarc desktop core and the agent runtime."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

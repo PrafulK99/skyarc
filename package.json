@@ -1,0 +1,15 @@
+{
+  "name": "skyarc",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "biome ci ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11"
+  }
+}
