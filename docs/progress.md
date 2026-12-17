@@ -3,9 +3,46 @@
 Hand-over notes between work sessions. Newest first. Each entry: date, work
 package, what changed, what is verified, what is left.
 
+## 2026-12-17 · Phase 0 · P0.7 Freefall on real Windows
+
+Branch: `spike/p0.7-freefall-windows` (uncommitted).
+
+Result: **all four of Freefall's real-desktop tests pass on Windows**, from
+Freefall commit `4fbea32` onwards. The tests cover Private-mode UI
+Automation, full-screen capture, the Esc-twice kill switch in the hooks, and
+Drive-mode key holds. At `49a36d7`, the commit ADR 0005 reviewed, three
+passed and the Private-mode test was silently skipped. Full results:
+`docs/spikes/freefall-windows.md`.
+
+Method change: the build plan said to run the tests in a VM. Before the
+maintainer had a Windows ISO, Freefall's own CI started running them on
+GitHub's hosted Windows runner (`windows-2025-vs2026`), so we used its logs
+instead. We read the logs of five CI runs on Freefall's `main` and checked
+that the real-desktop step had `FREEFALL_WINDOWS_E2E=1`, that no test said
+`skipped:`, and the time each test took. The VM scripts written for this
+package (`spikes/freefall-windows/`, never committed) were removed.
+
+Findings for phase 1:
+
+- P1.7 can run Skyarc's desktop tests on `windows-latest` in CI; no VM is
+  needed. The build plan's P1.7 "done when" still says "in the VM and on the
+  `windows-latest` CI runner"; it needs the maintainer's update.
+- Desktop tests must fail, not return early, when CI asks for them and
+  something is missing. Freefall's early return let cargo count a skipped
+  test as passed.
+- ADR 0005 should be checked against Freefall 0.3.0, which adds Windows
+  consent before the first frame and new gate rules (Return in a focused
+  text field asks first; a confirmation never takes typed-ahead keys).
+
+No code or dependencies changed; only documentation.
+
+Not covered: real hardware, display scaling above 100 %, several monitors
+(the runner has one 1024×768 display). We read Freefall's CI logs; we did not
+run the tests ourselves.
+
 ## 2026-12-16 · Phase 0 · P0.8 engine-latency spike
 
-Branch: `spike/p0.8-engine-latency` (uncommitted).
+Branch: `spike/p0.8-engine-latency`, merged as `9ffd2b2` (PR #2).
 
 Result: **Claude Code passes G0.** Over 9 runs on 3 Notepad tasks, a model
 turn took 2.3 s at the median and 3.4 s at p90 (max 5.9 s); start-up took
