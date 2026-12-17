@@ -28,3 +28,6 @@ pre-release).
   server and timing harness. Claude Code passes gate G0 (model turn 2.3 s
   median, 3.4 s p90); results in `docs/spikes/engine-latency.md`. Antigravity
   not yet measured.
+- P0.7 Freefall-on-Windows spike: Freefall's four real-desktop tests pass on
+  GitHub's hosted Windows runner (from Freefall commit `4fbea32`); results and
+  findings in `docs/spikes/freefall-windows.md`.
